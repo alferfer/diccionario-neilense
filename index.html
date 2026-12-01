@@ -1,0 +1,3730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diccionario Neilense — Alfonso Fernández de la Cuesta y José María González Ureta</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f2421;
+    --muted: #5c635e;
+    --accent: #2c4a3e;
+    --accent-light: #e8efe9;
+    --border: #e2ddd5;
+    --tag-rae: #1e5631;
+    --tag-deriv: #7a4b1e;
+    --tag-jm: #3b4d6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 2rem 1.25rem 1.75rem;
+    text-align: center;
+    border-bottom: 4px solid #1d3229;
+  }
+  header h1 {
+    margin: 0 0 0.4rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing: 0.02em;
+  }
+  header .authors {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #dce6df;
+    font-weight: 500;
+  }
+  header .place {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: #b7c9bd;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.25rem;
+  }
+  .suggestion-banner {
+    background: var(--accent-light);
+    border: 1px solid #c7d6ca;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.94rem;
+    color: #1f352c;
+    text-align: center;
+  }
+  .suggestion-banner a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .search-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+  }
+  #search {
+    flex: 1 1 260px;
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+    border: 1px solid #cfc9be;
+    border-radius: 7px;
+    outline: none;
+  }
+  #search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44,74,62,0.12);
+  }
+  .filters {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 0.85rem;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: #f4f1ec;
+    color: var(--text);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .alphabet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .alpha-btn {
+    min-width: 2rem;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--accent);
+  }
+  .alpha-btn.active, .alpha-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .stats {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0.5rem 0 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .list {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .entry {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1.1rem;
+  }
+  .entry-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.25rem;
+  }
+  .word {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .badges {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge-rae { background: #e3f1e8; color: var(--tag-rae); }
+  .badge-deriv { background: #f5ebe0; color: var(--tag-deriv); }
+  .badge-local { background: #eceae4; color: #4a4d4b; }
+  .badge-jm { background: #e6ecf5; color: var(--tag-jm); }
+  .def {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #2b302d;
+  }
+  .empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+  }
+  footer {
+    margin-top: 2.5rem;
+    padding: 1.75rem 1.25rem;
+    background: #efece6;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+  footer p {
+    margin: 0.35rem auto;
+    max-width: 720px;
+  }
+  footer a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+  footer a:hover {
+    opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Diccionario Neilense</h1>
+  <p class="authors">Autores: Alfonso Fernández de la Cuesta y José María González Ureta</p>
+  <p class="place">Neila (Burgos) · Sierra de la Demanda</p>
+</header>
+
+<main class="container">
+  <div class="suggestion-banner">
+    Será bienvenida cualquier sugerencia de ampliación o modificación en la cuenta <a href="mailto:alferfer@gmail.com?subject=Sugerencia%20Diccionario%20Neilense">alferfer@gmail.com</a>.
+  </div>
+
+  <section class="controls" aria-label="Buscador y filtros">
+    <div class="search-row">
+      <input type="search" id="search" placeholder="Buscar vocablo o palabra en la definición..." aria-label="Buscar en el diccionario">
+    </div>
+    <div class="filters" id="category-filters">
+      <button class="filter-btn active" data-cat="all">Todas las voces</button>
+      <button class="filter-btn" data-cat="a">Recogidas por la RAE</button>
+      <button class="filter-btn" data-cat="s">Derivaciones / aproximaciones</button>
+      <button class="filter-btn" data-cat="local">Voces locales exclusivas</button>
+      <button class="filter-btn" data-cat="jm">Aportaciones de José María</button>
+    </div>
+    <div class="alphabet" id="alphabet"></div>
+  </section>
+
+  <div class="stats">
+    <span id="count"></span>
+    <span><a href="mailto:alferfer@gmail.com?subject=Sugerencia%20Diccionario%20Neilense" style="color:var(--accent);text-decoration:none;font-weight:600;">Enviar sugerencia a alferfer@gmail.com &rarr;</a></span>
+  </div>
+
+  <section class="list" id="list" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p><strong>Diccionario Neilense</strong> — Obra recopilada por <strong>Alfonso Fernández de la Cuesta</strong> y <strong>José María González Ureta</strong>.</p>
+  <p>Será bienvenida cualquier sugerencia de ampliación o modificación en la cuenta <a href="mailto:alferfer@gmail.com?subject=Sugerencia%20Diccionario%20Neilense">alferfer@gmail.com</a>.</p>
+</footer>
+
+<script>
+const DICCIONARIO = [
+  {
+    "w": "abanto",
+    "jm": false,
+    "v": "",
+    "d": "Cierto pájaro huidizo, parecido al buitre. Persona inquieta, sin paradero."
+  },
+  {
+    "w": "abarbar",
+    "jm": false,
+    "v": "a",
+    "d": "Beber o comer con ansiedad (moviendo la barba)."
+  },
+  {
+    "w": "ábate!",
+    "jm": false,
+    "v": "",
+    "d": "¡Vete tú a saber!"
+  },
+  {
+    "w": "acabildar",
+    "jm": false,
+    "v": "a",
+    "d": "Traer a mandamiento. Reunir. Poner de acuerdo."
+  },
+  {
+    "w": "acarrarse",
+    "jm": true,
+    "v": "a",
+    "d": "Echar la siesta las ovejas juntando las cabezas para protegerse del sol."
+  },
+  {
+    "w": "acharranchar",
+    "jm": false,
+    "v": "",
+    "d": "Poner charranchas."
+  },
+  {
+    "w": "achiperres",
+    "jm": false,
+    "v": "",
+    "d": "Utensilios."
+  },
+  {
+    "w": "acicera",
+    "jm": true,
+    "v": "",
+    "d": "Acedera. Hierba comestible de sabor ácido."
+  },
+  {
+    "w": "acorbo",
+    "jm": false,
+    "v": "",
+    "d": "Deformidad transitoria en el espinazo de los lechones, curvándose, cuando padecen diarreas."
+  },
+  {
+    "w": "adra",
+    "jm": false,
+    "v": "a",
+    "d": "Turno."
+  },
+  {
+    "w": "agarbado",
+    "jm": false,
+    "v": "a",
+    "d": "Escondido, agachado e inmóvil, al acecho."
+  },
+  {
+    "w": "aguadijas",
+    "jm": false,
+    "v": "a",
+    "d": "Vómitos de bilis."
+  },
+  {
+    "w": "aguanero",
+    "jm": false,
+    "v": "",
+    "d": "Malato, desastrado, \"pobrecito\"."
+  },
+  {
+    "w": "agullitina",
+    "jm": false,
+    "v": "n",
+    "d": "Griterío, ruido de gruñidos o aullidos."
+  },
+  {
+    "w": "aguza",
+    "jm": true,
+    "v": "a",
+    "d": "Marca en las orejas del ganado."
+  },
+  {
+    "w": "aguzar",
+    "jm": false,
+    "v": "",
+    "d": "Sacar punta, afilar."
+  },
+  {
+    "w": "ahijada",
+    "jm": false,
+    "v": "",
+    "d": "Aguijada."
+  },
+  {
+    "w": "ahucias, a",
+    "jm": false,
+    "v": "",
+    "d": "A expensas, a costa de."
+  },
+  {
+    "w": "ainas, tan",
+    "jm": false,
+    "v": "",
+    "d": "Tan fácil."
+  },
+  {
+    "w": "ajinchonar",
+    "jm": true,
+    "v": "",
+    "d": "Pinchar. Arrear al ganado con la aguijada."
+  },
+  {
+    "w": "ajuntar",
+    "jm": true,
+    "v": "a",
+    "d": "Admitir como amigo."
+  },
+  {
+    "w": "alfanjías",
+    "jm": false,
+    "v": "",
+    "d": "Tiras o piezas de madera serrada."
+  },
+  {
+    "w": "alicáncano",
+    "jm": false,
+    "v": "",
+    "d": "Animal muy grande, en sentido despectivo."
+  },
+  {
+    "w": "allar",
+    "jm": true,
+    "v": "",
+    "d": "Cadena para colgar el caldero del fuego."
+  },
+  {
+    "w": "allegar",
+    "jm": true,
+    "v": "",
+    "d": "Aplicar los restos de comida. Rebañar."
+  },
+  {
+    "w": "almagre",
+    "jm": false,
+    "v": "a",
+    "d": "Cierto tipo de piedra tiznante empleada para marcar las ovejas."
+  },
+  {
+    "w": "alzar",
+    "jm": true,
+    "v": "",
+    "d": "Guardar."
+  },
+  {
+    "w": "ambio",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de las carnes, embutidos o conservas faltos de sal."
+  },
+  {
+    "w": "ambuezas, a",
+    "jm": true,
+    "v": "",
+    "d": "A ambuestas, a almorzadas. (ambuesta: porción que cabe en las dos manos juntas)."
+  },
+  {
+    "w": "amengo",
+    "jm": false,
+    "v": "",
+    "d": "Pispajo. Vestido raído, viejo."
+  },
+  {
+    "w": "ampo",
+    "jm": false,
+    "v": "",
+    "d": "\"Como ampo de nieve\": Se dice de algo que está blanco, virginal y sin hollar."
+  },
+  {
+    "w": "amularse",
+    "jm": true,
+    "v": "",
+    "d": "Enfurruñarse, entristecerse."
+  },
+  {
+    "w": "anabia",
+    "jm": true,
+    "v": "",
+    "d": "Arándano."
+  },
+  {
+    "w": "andrina",
+    "jm": true,
+    "v": "",
+    "d": "Endrina."
+  },
+  {
+    "w": "andróminas",
+    "jm": false,
+    "v": "s",
+    "d": "Embustes, fantasías."
+  },
+  {
+    "w": "angarilla",
+    "jm": true,
+    "v": "",
+    "d": "Portillera, puerta hecha a modo de rejilla."
+  },
+  {
+    "w": "angola",
+    "jm": false,
+    "v": "n",
+    "d": "Deseo, apetito, esperanza no totalmente frustrada de algo."
+  },
+  {
+    "w": "angorra",
+    "jm": false,
+    "v": "s",
+    "d": "Especie de tela fuerte, de saco, que se usa como protección en ciertos oficios."
+  },
+  {
+    "w": "anseo",
+    "jm": false,
+    "v": "",
+    "d": "Asma. Espasmos respiratorios."
+  },
+  {
+    "w": "añusgarse",
+    "jm": true,
+    "v": "",
+    "d": "Atragantarse."
+  },
+  {
+    "w": "apispas",
+    "jm": true,
+    "v": "",
+    "d": "Exclamación que se dirige a los niños para indicarles el final de la comida."
+  },
+  {
+    "w": "apoyo",
+    "jm": false,
+    "v": "",
+    "d": "Dar el a.: acción de \"bajar la leche\" a las hembras cuando amamantan."
+  },
+  {
+    "w": "ardileza",
+    "jm": true,
+    "v": "",
+    "d": "Disposición, espíritu pronto, agilidad, ánimo."
+  },
+  {
+    "w": "arestín",
+    "jm": false,
+    "v": "",
+    "d": "Sarna de perro."
+  },
+  {
+    "w": "aristín",
+    "jm": false,
+    "v": "",
+    "d": "Arestín."
+  },
+  {
+    "w": "armella",
+    "jm": false,
+    "v": "",
+    "d": "En el arado, argolla que sirve para unir el timón a la cama."
+  },
+  {
+    "w": "arrebanarse",
+    "jm": true,
+    "v": "",
+    "d": "Fatigarse en exceso, darse una tupa."
+  },
+  {
+    "w": "arrecirse",
+    "jm": true,
+    "v": "",
+    "d": "Helarse de frío. Pasmarse."
+  },
+  {
+    "w": "arrecucharse",
+    "jm": true,
+    "v": "",
+    "d": "Acurrucarse."
+  },
+  {
+    "w": "arregostarse",
+    "jm": false,
+    "v": "",
+    "d": "Acostumbrarse indebidamente a algo. Gustar de algo escaso o prohibido."
+  },
+  {
+    "w": "arvejana",
+    "jm": false,
+    "v": "a",
+    "d": "Arvejana. Planta leguminosa."
+  },
+  {
+    "w": "astial",
+    "jm": false,
+    "v": "s",
+    "d": "Talud, desnivel que se produce a los lados de un camino o carretera que discurre por una ladera."
+  },
+  {
+    "w": "asturar",
+    "jm": false,
+    "v": "",
+    "d": "Asurar."
+  },
+  {
+    "w": "asurar",
+    "jm": false,
+    "v": "",
+    "d": "Tostar, quemar ligeramente."
+  },
+  {
+    "w": "ataharre",
+    "jm": false,
+    "v": "a",
+    "d": "Correa que sujeta la albarda de las caballerías por detrás. Conjunto de ataduras que sujetan la carga de una caballería."
+  },
+  {
+    "w": "atarquinar",
+    "jm": false,
+    "v": "",
+    "d": "Atascar, especialmente de cieno."
+  },
+  {
+    "w": "atil",
+    "jm": true,
+    "v": "",
+    "d": "Cordel empleado en atar la tripa del chorizo."
+  },
+  {
+    "w": "atrasnalarse",
+    "jm": true,
+    "v": "",
+    "d": "Quedarse atascado por el cansancio. Agotarse.También se usa abarrancarse."
+  },
+  {
+    "w": "atrochadero",
+    "jm": true,
+    "v": "",
+    "d": "Trocha, atajo."
+  },
+  {
+    "w": "aviar",
+    "jm": true,
+    "v": "",
+    "d": "Acabar, finalizar un trabajo. Acelerar la ejecución del mismo."
+  },
+  {
+    "w": "azungadera",
+    "jm": true,
+    "v": "",
+    "d": "Columpio casero."
+  },
+  {
+    "w": "azungarse",
+    "jm": true,
+    "v": "",
+    "d": "Columpiarse."
+  },
+  {
+    "w": "azuzar",
+    "jm": false,
+    "v": "",
+    "d": "Incitar a la agresión. Echar el perro a alguien."
+  },
+  {
+    "w": "baburrina",
+    "jm": false,
+    "v": "",
+    "d": "Parpajina // Barro muy resbaladizo."
+  },
+  {
+    "w": "bacha",
+    "jm": false,
+    "v": "",
+    "d": "Alpargata."
+  },
+  {
+    "w": "bachada",
+    "jm": false,
+    "v": "",
+    "d": "Grupo de ovejas que entraban juntas al bache. Tanda."
+  },
+  {
+    "w": "bache",
+    "jm": false,
+    "v": "",
+    "d": "Lugar donde se metía a las ovejas para que sudaran y así facilitar el esquileo."
+  },
+  {
+    "w": "badana",
+    "jm": false,
+    "v": "",
+    "d": "Piel curtida. En plural, se dice despectivamente de alguien con poca personalidad."
+  },
+  {
+    "w": "badunal",
+    "jm": false,
+    "v": "",
+    "d": "Terreno pantanoso, fangoso."
+  },
+  {
+    "w": "balaguero",
+    "jm": false,
+    "v": "",
+    "d": "Montón de paja, nieve, etc."
+  },
+  {
+    "w": "baldarse",
+    "jm": false,
+    "v": "",
+    "d": "Cansarse en extremo."
+  },
+  {
+    "w": "balde",
+    "jm": false,
+    "v": "",
+    "d": "Barreño, recipiente grande para lavarse, o lavar ropa. De b.: gratis."
+  },
+  {
+    "w": "baldragas",
+    "jm": true,
+    "v": "",
+    "d": "Desaliñado. Con poca personalidad."
+  },
+  {
+    "w": "baquiano",
+    "jm": true,
+    "v": "",
+    "d": "Ducho, experto, conocedor del camino."
+  },
+  {
+    "w": "bardujera",
+    "jm": false,
+    "v": "",
+    "d": "Junco."
+  },
+  {
+    "w": "barzón",
+    "jm": true,
+    "v": "",
+    "d": "Anilla por donde se ase el arado al ubio."
+  },
+  {
+    "w": "batuquear",
+    "jm": false,
+    "v": "",
+    "d": "Agitar, remover con vaivenes."
+  },
+  {
+    "w": "beceñada",
+    "jm": true,
+    "v": "",
+    "d": "Rebaño comunitario de cabras, que se pastorea a adra."
+  },
+  {
+    "w": "belga",
+    "jm": true,
+    "v": "",
+    "d": "Persona despreocupada e inconsciente."
+  },
+  {
+    "w": "bernagía",
+    "jm": false,
+    "v": "",
+    "d": "Descalabro, lardina. Figurada o irónicamente, heroicidad."
+  },
+  {
+    "w": "bezo",
+    "jm": false,
+    "v": "s",
+    "d": "Borde de un objeto."
+  },
+  {
+    "w": "bisojo",
+    "jm": true,
+    "v": "s",
+    "d": "Bizco."
+  },
+  {
+    "w": "bizcoba",
+    "jm": false,
+    "v": "n",
+    "d": "Fruto silvestre de algunos arbustos."
+  },
+  {
+    "w": "bocarada",
+    "jm": true,
+    "v": "s",
+    "d": "Pequeño trago de un líquido."
+  },
+  {
+    "w": "boche",
+    "jm": true,
+    "v": "s",
+    "d": "Buche, cría de asno."
+  },
+  {
+    "w": "bodoque",
+    "jm": false,
+    "v": "a",
+    "d": "Tarugo, zopenco, bruto."
+  },
+  {
+    "w": "bofes",
+    "jm": false,
+    "v": "a",
+    "d": "Pulmones de un animal."
+  },
+  {
+    "w": "bolláriga",
+    "jm": true,
+    "v": "n",
+    "d": "Pequeña porción de hollín o ceniza que sale volando en una hoguera."
+  },
+  {
+    "w": "boquera",
+    "jm": false,
+    "v": "a",
+    "d": "Abertura o boca de algo (cueva, horno, etc.)"
+  },
+  {
+    "w": "borra",
+    "jm": true,
+    "v": "a",
+    "d": "Oveja joven."
+  },
+  {
+    "w": "botagueño",
+    "jm": true,
+    "v": "a",
+    "d": "Se dice del chorizo casero de calidad inferior."
+  },
+  {
+    "w": "brojal",
+    "jm": false,
+    "v": "n",
+    "d": "Papada."
+  },
+  {
+    "w": "buche",
+    "jm": false,
+    "v": "a",
+    "d": "Sorbo pequeño, porción de comida o bebida que cabe en la boca."
+  },
+  {
+    "w": "bufa",
+    "jm": false,
+    "v": "s",
+    "d": "Pedo silencioso."
+  },
+  {
+    "w": "bulla",
+    "jm": false,
+    "v": "a",
+    "d": "Griterío. Matraca."
+  },
+  {
+    "w": "bullera",
+    "jm": false,
+    "v": "s",
+    "d": "Juego infantil."
+  },
+  {
+    "w": "burguño",
+    "jm": false,
+    "v": "n",
+    "d": "Rebujo o revoltijo apretado de ropa o de otra cosa."
+  },
+  {
+    "w": "cabrio",
+    "jm": false,
+    "v": "a",
+    "d": "En construcción, machón sin labrar, tronco de pino joven."
+  },
+  {
+    "w": "cacera",
+    "jm": false,
+    "v": "a",
+    "d": "Pequeño canal para regar."
+  },
+  {
+    "w": "cachava",
+    "jm": false,
+    "v": "a",
+    "d": "Bastón curvo en la empuñadura. Cayado."
+  },
+  {
+    "w": "calambrujo",
+    "jm": true,
+    "v": "s",
+    "d": "Escaramujo, fruto de la zarza silvestre."
+  },
+  {
+    "w": "calamocano",
+    "jm": false,
+    "v": "a",
+    "d": "Semiborracho."
+  },
+  {
+    "w": "calderina",
+    "jm": true,
+    "v": "n",
+    "d": "Adjetivo que se aplica a la vuelta de campana, de 360 grados en sentido vertical."
+  },
+  {
+    "w": "camba",
+    "jm": true,
+    "v": "a",
+    "d": "En el arado, trozo de madera curva."
+  },
+  {
+    "w": "canchal",
+    "jm": true,
+    "v": "a",
+    "d": "Peñasco, roca grande. Precipicio formado por una o varias rocas grandes."
+  },
+  {
+    "w": "candrajas",
+    "jm": false,
+    "v": "n",
+    "d": "Astillas, restos de picar leña."
+  },
+  {
+    "w": "cansino",
+    "jm": true,
+    "v": "a",
+    "d": "Cansado. Asténico, con galbana."
+  },
+  {
+    "w": "carajón",
+    "jm": false,
+    "v": "",
+    "d": "Excremento del ganado mayor."
+  },
+  {
+    "w": "carcaño",
+    "jm": true,
+    "v": "a",
+    "d": "Calcañar. Talón del pie. Calcáneo."
+  },
+  {
+    "w": "carlanca",
+    "jm": false,
+    "v": "a",
+    "d": "Collar de hierro con púas, que se ponía a los mastines para defenderlos del lobo."
+  },
+  {
+    "w": "carranca",
+    "jm": false,
+    "v": "a",
+    "d": "Carlanca."
+  },
+  {
+    "w": "cascarria",
+    "jm": false,
+    "v": "a",
+    "d": "Excremento seco adherido a los cuartos traseros de los animales estabulados. Barro seco que se ha adherido a los bajos de la vestidura."
+  },
+  {
+    "w": "catropea",
+    "jm": false,
+    "v": "n",
+    "d": "Cuadrilla, grupo numeroso de gente."
+  },
+  {
+    "w": "cefradura",
+    "jm": false,
+    "v": "s",
+    "d": "Frezadura."
+  },
+  {
+    "w": "cegajo",
+    "jm": true,
+    "v": "",
+    "d": "Cabrón de dos años."
+  },
+  {
+    "w": "cellisca",
+    "jm": true,
+    "v": "",
+    "d": "Temporal de nieve y agua."
+  },
+  {
+    "w": "cenceña",
+    "jm": true,
+    "v": "",
+    "d": "Pan sin levadura."
+  },
+  {
+    "w": "cendra",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de la persona viva, activa, hacendosa. \"Hacendera\"."
+  },
+  {
+    "w": "ceneque",
+    "jm": false,
+    "v": "",
+    "d": "Trozo de pan. fig. Tarugo, bodoque."
+  },
+  {
+    "w": "censo",
+    "jm": false,
+    "v": "n",
+    "d": "Cosa o persona inútil y que constituye un estorbo o carga."
+  },
+  {
+    "w": "chabisque",
+    "jm": false,
+    "v": "",
+    "d": "Especie de cobertizo o cabaña. Por extensión, aparato o construcción de factura chapucera."
+  },
+  {
+    "w": "chamaluco",
+    "jm": false,
+    "v": "",
+    "d": "Terco, tozudo."
+  },
+  {
+    "w": "chamberga",
+    "jm": false,
+    "v": "",
+    "d": "En los animales, diarrea."
+  },
+  {
+    "w": "chambergo",
+    "jm": false,
+    "v": "",
+    "d": "Cierto tipo de abrigo."
+  },
+  {
+    "w": "chamorro",
+    "jm": true,
+    "v": "",
+    "d": "Terco, cabezota. (del vascuence \"shomorro\", introvertido?)"
+  },
+  {
+    "w": "champal",
+    "jm": false,
+    "v": "",
+    "d": "Terreno pantanoso."
+  },
+  {
+    "w": "changarro",
+    "jm": true,
+    "v": "",
+    "d": "Cencerro pequeño, que suena mal, estropeado, muy usado. Cualquier objeto estropeado."
+  },
+  {
+    "w": "chaparrina",
+    "jm": true,
+    "v": "",
+    "d": "Chaparrón fuerte."
+  },
+  {
+    "w": "chaparro",
+    "jm": true,
+    "v": "",
+    "d": "Encina. Se dice de las personas o animales bajos pero fuertes y anchos."
+  },
+  {
+    "w": "chaparse",
+    "jm": true,
+    "v": "",
+    "d": "Andar descalzo por aguas poco profundas."
+  },
+  {
+    "w": "chapatal",
+    "jm": true,
+    "v": "",
+    "d": "Lugar pantanoso."
+  },
+  {
+    "w": "chape",
+    "jm": true,
+    "v": "",
+    "d": "Voz para ahuyentar a los gatos."
+  },
+  {
+    "w": "chapirango",
+    "jm": true,
+    "v": "",
+    "d": "Calzado con suela de madera cubierto con cuero."
+  },
+  {
+    "w": "charrancha",
+    "jm": false,
+    "v": "",
+    "d": "Palo atravesado que sujeta la leña o la madera."
+  },
+  {
+    "w": "chavo",
+    "jm": false,
+    "v": "",
+    "d": "Ochavo. Moneda o chapa utilizada en cierto juego infantil."
+  },
+  {
+    "w": "chero",
+    "jm": false,
+    "v": "",
+    "d": "Gusto repugnante de la carne de cordero alimentada con pienso y no con pasto."
+  },
+  {
+    "w": "chibiritón",
+    "jm": true,
+    "v": "",
+    "d": "Planta de tallo largo y hueco. Dicho tallo era empleado como cerbatana, para proyectar, soplándolas dentro del mismo, las pipas de las endrinas."
+  },
+  {
+    "w": "chicha",
+    "jm": true,
+    "v": "",
+    "d": "Carne."
+  },
+  {
+    "w": "chichorra",
+    "jm": true,
+    "v": "",
+    "d": "Trozo de sebo frito."
+  },
+  {
+    "w": "chingle, a",
+    "jm": true,
+    "v": "",
+    "d": "A ch.: Forma de beber, a chorro, con porrón, bota o botijo."
+  },
+  {
+    "w": "chiribita",
+    "jm": false,
+    "v": "s",
+    "d": "Chispa. Reflejo, brillo."
+  },
+  {
+    "w": "chisca",
+    "jm": true,
+    "v": "",
+    "d": "Hoguera, fogata."
+  },
+  {
+    "w": "chiscón",
+    "jm": false,
+    "v": "",
+    "d": "Lugar para encerrar al ganado porcino. Espacio cerrado y pequeño."
+  },
+  {
+    "w": "chítola",
+    "jm": true,
+    "v": "",
+    "d": "Juego infantil. Palo, afilado en un extremo, para hozar, que se emplea en dicho juego."
+  },
+  {
+    "w": "chivo",
+    "jm": true,
+    "v": "",
+    "d": "Cría de la cabra."
+  },
+  {
+    "w": "chocha",
+    "jm": true,
+    "v": "",
+    "d": "Mano izquierda."
+  },
+  {
+    "w": "chola",
+    "jm": false,
+    "v": "",
+    "d": "Animo, talante."
+  },
+  {
+    "w": "chon!",
+    "jm": false,
+    "v": "",
+    "d": "Voz que, repetida, se usa cuando se conduce o pastorea cerdos."
+  },
+  {
+    "w": "chorroborro",
+    "jm": true,
+    "v": "",
+    "d": "Inconsciente, despistado."
+  },
+  {
+    "w": "chospar",
+    "jm": true,
+    "v": "",
+    "d": "Saltar, brincar, especialmente los animales jóvenes."
+  },
+  {
+    "w": "chospona",
+    "jm": true,
+    "v": "",
+    "d": "Música alegre y pachanguera para chospar."
+  },
+  {
+    "w": "chote",
+    "jm": true,
+    "v": "",
+    "d": "Choto, ternero."
+  },
+  {
+    "w": "chucarrar",
+    "jm": false,
+    "v": "",
+    "d": "Socarrar, tostar, sollamar."
+  },
+  {
+    "w": "chucarrina",
+    "jm": true,
+    "v": "",
+    "d": "Acto de chucarrar."
+  },
+  {
+    "w": "chúchele",
+    "jm": true,
+    "v": "",
+    "d": "Tuétano, médula."
+  },
+  {
+    "w": "chuma",
+    "jm": true,
+    "v": "",
+    "d": "Hoja seca de los pinos."
+  },
+  {
+    "w": "chumarro",
+    "jm": false,
+    "v": "",
+    "d": "Somarro, o trozo de carne magra, especialmente el solomillo."
+  },
+  {
+    "w": "chupa",
+    "jm": true,
+    "v": "",
+    "d": "Acción y efecto de calarse cuando llueve."
+  },
+  {
+    "w": "chupandina",
+    "jm": true,
+    "v": "",
+    "d": "Bebida a base de cerveza y gaseosa."
+  },
+  {
+    "w": "chupelete",
+    "jm": true,
+    "v": "",
+    "d": "Carámbano de hielo."
+  },
+  {
+    "w": "chuscar",
+    "jm": true,
+    "v": "",
+    "d": "Funcionar."
+  },
+  {
+    "w": "chusquidera",
+    "jm": true,
+    "v": "",
+    "d": "Digitalis purpúrea (cierta planta de montaña cuyas flores, en forma de tulipán, se pueden hacer \"chusquir\"."
+  },
+  {
+    "w": "chusquir",
+    "jm": true,
+    "v": "",
+    "d": "Chasquear los dedos. Hacer explotar las flores de la chusquidera."
+  },
+  {
+    "w": "cinzayo",
+    "jm": true,
+    "v": "",
+    "d": "El que cuida a los niños."
+  },
+  {
+    "w": "ciribintio",
+    "jm": true,
+    "v": "",
+    "d": "Inconsciente."
+  },
+  {
+    "w": "civilicera!",
+    "jm": true,
+    "v": "",
+    "d": "Voz que se usa denotando una paliza."
+  },
+  {
+    "w": "cobujón",
+    "jm": true,
+    "v": "",
+    "d": "Fondo, esquina de un saco. Última porción de un chorizo."
+  },
+  {
+    "w": "coiso",
+    "jm": true,
+    "v": "",
+    "d": "Interjección de disgusto o desagrado."
+  },
+  {
+    "w": "collera",
+    "jm": false,
+    "v": "",
+    "d": "Almuerzo que se llevaba a los pastores."
+  },
+  {
+    "w": "colorado",
+    "jm": false,
+    "v": "",
+    "d": "Rojo."
+  },
+  {
+    "w": "comisquear",
+    "jm": true,
+    "v": "",
+    "d": "Comer fuera de horas, sin control."
+  },
+  {
+    "w": "coquillo",
+    "jm": false,
+    "v": "",
+    "d": "Ansiedad por algún motivo impreciso. Regalgar."
+  },
+  {
+    "w": "cornicabra",
+    "jm": true,
+    "v": "",
+    "d": "Cierta clase de alubias."
+  },
+  {
+    "w": "corrusco",
+    "jm": true,
+    "v": "",
+    "d": "Troza de pan con mucha corteza. Mendrugo."
+  },
+  {
+    "w": "cortapichas",
+    "jm": false,
+    "v": "",
+    "d": "Cierto insecto."
+  },
+  {
+    "w": "cortija",
+    "jm": true,
+    "v": "",
+    "d": "Pocilga, lugar donde se crian los cerdos."
+  },
+  {
+    "w": "corvejón",
+    "jm": false,
+    "v": "",
+    "d": "Parte curva de las patas de los animales."
+  },
+  {
+    "w": "costalada",
+    "jm": false,
+    "v": "",
+    "d": "Caída, trapajada."
+  },
+  {
+    "w": "coto",
+    "jm": true,
+    "v": "",
+    "d": "Juego infantil. Palo con dos puntas para jugar."
+  },
+  {
+    "w": "cotodillo",
+    "jm": false,
+    "v": "",
+    "d": "Parte posterior de la azada y otras herramientas, para usarlas de manera alternativa, tal como destripar terrones."
+  },
+  {
+    "w": "covacha",
+    "jm": false,
+    "v": "",
+    "d": "Cueva u oquedad natural en el terreno."
+  },
+  {
+    "w": "cuartillo",
+    "jm": false,
+    "v": "",
+    "d": "Medida de capacidad equivalente a medio litro. Contraventana."
+  },
+  {
+    "w": "cuatropies",
+    "jm": true,
+    "v": "",
+    "d": "Galope."
+  },
+  {
+    "w": "cuca",
+    "jm": false,
+    "v": "",
+    "d": "Galleta, rosquilla."
+  },
+  {
+    "w": "cucano",
+    "jm": true,
+    "v": "",
+    "d": "Golpe dado en la cabeza con los nudillos."
+  },
+  {
+    "w": "cucaño",
+    "jm": true,
+    "v": "",
+    "d": "Ventanuco."
+  },
+  {
+    "w": "cuento",
+    "jm": true,
+    "v": "",
+    "d": "Loma inclinada, la inversa del barranco."
+  },
+  {
+    "w": "cutio",
+    "jm": true,
+    "v": "",
+    "d": "Quieto, fijo."
+  },
+  {
+    "w": "dalle",
+    "jm": false,
+    "v": "",
+    "d": "Guadaña."
+  },
+  {
+    "w": "derrengarse",
+    "jm": false,
+    "v": "",
+    "d": "Caerse un animal o persona por cansado o un objeto o mueble por desvencijado."
+  },
+  {
+    "w": "desalarado",
+    "jm": false,
+    "v": "",
+    "d": "Hambriento, desfallecido, ansioso."
+  },
+  {
+    "w": "deslavar",
+    "jm": false,
+    "v": "",
+    "d": "Lavar o cambiar el agua en exceso a un alimento u otra cosa, quitándole cualidad o sustancia."
+  },
+  {
+    "w": "despendolado",
+    "jm": true,
+    "v": "",
+    "d": "Suelto, sin control, desbocado."
+  },
+  {
+    "w": "desterreñar",
+    "jm": false,
+    "v": "",
+    "d": "Quedar sin nieve parte del suelo o del tejado."
+  },
+  {
+    "w": "dispunta",
+    "jm": true,
+    "v": "",
+    "d": "Marca en las orejas del ganado."
+  },
+  {
+    "w": "dula",
+    "jm": true,
+    "v": "",
+    "d": "Manada de caballos."
+  },
+  {
+    "w": "dulero",
+    "jm": true,
+    "v": "",
+    "d": "Cuidador de caballos."
+  },
+  {
+    "w": "embute, a",
+    "jm": false,
+    "v": "",
+    "d": "A embute: Se dice de introducir, embutir, o meter algo de manera forzada, o a grandes dosis. Por ejemplo: Niño, si no te lo comes todo te lo daré a embute."
+  },
+  {
+    "w": "empandinarse",
+    "jm": false,
+    "v": "",
+    "d": "Atiborrarse de comida."
+  },
+  {
+    "w": "empendolarse",
+    "jm": true,
+    "v": "",
+    "d": "Reanimarse después de un descanso o refrigerio. Recuperarse."
+  },
+  {
+    "w": "empicarse",
+    "jm": false,
+    "v": "",
+    "d": "Aficionarse, mal acostumbrarse."
+  },
+  {
+    "w": "encanchalado",
+    "jm": true,
+    "v": "",
+    "d": "Atrapado en un canchal."
+  },
+  {
+    "w": "encanecido",
+    "jm": true,
+    "v": "",
+    "d": "Enmohecido."
+  },
+  {
+    "w": "encentar",
+    "jm": false,
+    "v": "",
+    "d": "Empezar algo, especialmente algún alimento (pieza de embutido, pan, etc.)"
+  },
+  {
+    "w": "enfosar",
+    "jm": false,
+    "v": "",
+    "d": "Vestir con muchas y apretadas vestiduras, de modo que impiden la movilidad."
+  },
+  {
+    "w": "enguero",
+    "jm": true,
+    "v": "",
+    "d": "Tarea monótona, aunque fácil, y larga y pesada."
+  },
+  {
+    "w": "entallar",
+    "jm": true,
+    "v": "",
+    "d": "Pillar entre dos superficies."
+  },
+  {
+    "w": "entecarse",
+    "jm": false,
+    "v": "",
+    "d": "Volverse débil y enfermizo, especialmente los niños o crías de animales."
+  },
+  {
+    "w": "entorilar",
+    "jm": false,
+    "v": "",
+    "d": "Sanar, recuperar, enderezar a alguien."
+  },
+  {
+    "w": "entrabujarse",
+    "jm": true,
+    "v": "",
+    "d": "Tartamudear. \"Trabujarse\"."
+  },
+  {
+    "w": "entrepetado",
+    "jm": true,
+    "v": "",
+    "d": "Animal enfermo que no puede moverse. Tullido."
+  },
+  {
+    "w": "esbararse",
+    "jm": true,
+    "v": "",
+    "d": "Resbalarse. Escurrirse."
+  },
+  {
+    "w": "escal, iscal",
+    "jm": false,
+    "v": "",
+    "d": "Cuerda de esparto."
+  },
+  {
+    "w": "escalambrujo",
+    "jm": true,
+    "v": "",
+    "d": "Cierto fruto o baya silvestre, escaramujo."
+  },
+  {
+    "w": "escocinar",
+    "jm": false,
+    "v": "",
+    "d": "Trasegar la comida desde el puchero donde se cocina a otro recipiente apropiado para servir a la mesa, separando los tropiezos."
+  },
+  {
+    "w": "esconderite",
+    "jm": true,
+    "v": "",
+    "d": "Escondite."
+  },
+  {
+    "w": "escotero",
+    "jm": true,
+    "v": "",
+    "d": "Libre de carga."
+  },
+  {
+    "w": "escuchito",
+    "jm": true,
+    "v": "",
+    "d": "Lo que se dice en voz baja, junto al oído."
+  },
+  {
+    "w": "escuerzo",
+    "jm": false,
+    "v": "",
+    "d": "Despectivamente, persona flaca."
+  },
+  {
+    "w": "escurrajas",
+    "jm": false,
+    "v": "",
+    "d": "Heces, restos que quedan en un recipiente después de escurrirlo o apurarlo."
+  },
+  {
+    "w": "esfarrajar",
+    "jm": true,
+    "v": "",
+    "d": "Hacer trozos. Deshacer."
+  },
+  {
+    "w": "esgalichado",
+    "jm": false,
+    "v": "",
+    "d": "Desgalichado, desgarbado."
+  },
+  {
+    "w": "esganchina",
+    "jm": false,
+    "v": "",
+    "d": "Desaguisado, estropicio. Llover a e.: llover caudalosamente."
+  },
+  {
+    "w": "esgurrirse",
+    "jm": true,
+    "v": "",
+    "d": "Escurrirse."
+  },
+  {
+    "w": "esparabán",
+    "jm": true,
+    "v": "",
+    "d": "Movimiento rápido involuntario. Ataque epiléptico."
+  },
+  {
+    "w": "esparabel",
+    "jm": false,
+    "v": "",
+    "d": "Espantajo. Dícese de algo colocado fuera de lugar."
+  },
+  {
+    "w": "esparrangarse",
+    "jm": false,
+    "v": "",
+    "d": "Abrirse de piernas, por ejemplo para sentarse a horcajadas en una caballería."
+  },
+  {
+    "w": "espurriar",
+    "jm": false,
+    "v": "a",
+    "d": "Esturrear, espantar o dispersar a los cabritos o chivos haciendo ruido con la boca, como para escupir, espurriando."
+  },
+  {
+    "w": "espurrieta",
+    "jm": true,
+    "v": "",
+    "d": "Diarrea."
+  },
+  {
+    "w": "estalanco",
+    "jm": true,
+    "v": "",
+    "d": "Garrote, palo grande y contundente."
+  },
+  {
+    "w": "estampanar",
+    "jm": false,
+    "v": "",
+    "d": "Aplastar o romper algo golpeándolo contra una superficie plana."
+  },
+  {
+    "w": "estaribel",
+    "jm": false,
+    "v": "",
+    "d": "Especie de talabarte, o de estantería sin fijeza."
+  },
+  {
+    "w": "estercar",
+    "jm": false,
+    "v": "",
+    "d": "Abonar una tierra con el estiércol de un rebaño encerrado en la misma."
+  },
+  {
+    "w": "esterreñar",
+    "jm": true,
+    "v": "",
+    "d": "Quedar sin nieve parte del suelo o del tejado, por efectos del deshielo."
+  },
+  {
+    "w": "esteva",
+    "jm": true,
+    "v": "",
+    "d": "Timón del arado."
+  },
+  {
+    "w": "estolaje",
+    "jm": false,
+    "v": "",
+    "d": "Se dice del estado y disposición del cuerpo. Mal e., malestar, cansancio."
+  },
+  {
+    "w": "estrincado",
+    "jm": false,
+    "v": "",
+    "d": "Se dice del vestido demasiado ceñido o apretado."
+  },
+  {
+    "w": "estrinque",
+    "jm": false,
+    "v": "",
+    "d": "Cadena gruesa para arrastrar pinos."
+  },
+  {
+    "w": "estrobo",
+    "jm": false,
+    "v": "",
+    "d": "Sirve para sujetar la carga del carro (ramonín)"
+  },
+  {
+    "w": "esturrear",
+    "jm": false,
+    "v": "",
+    "d": "Espurriar."
+  },
+  {
+    "w": "farato",
+    "jm": true,
+    "v": "",
+    "d": "Destartalado, viejo, abollado."
+  },
+  {
+    "w": "fárfara, en",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de los huevos de las aves cuando están vanos, huecos."
+  },
+  {
+    "w": "farraguto",
+    "jm": true,
+    "v": "",
+    "d": "Desaliñado, que viste mal o ridículamente."
+  },
+  {
+    "w": "farrajo",
+    "jm": true,
+    "v": "",
+    "d": "Restos de animal muerto."
+  },
+  {
+    "w": "farruco",
+    "jm": false,
+    "v": "",
+    "d": "Terco, enfadado."
+  },
+  {
+    "w": "fato",
+    "jm": true,
+    "v": "",
+    "d": "Fatulento, presuntuoso, engreído."
+  },
+  {
+    "w": "fatulento",
+    "jm": true,
+    "v": "",
+    "d": "Fato."
+  },
+  {
+    "w": "filfa",
+    "jm": false,
+    "v": "s",
+    "d": "Engaño, mentira."
+  },
+  {
+    "w": "fínife",
+    "jm": true,
+    "v": "",
+    "d": "Cínife. Mosquito."
+  },
+  {
+    "w": "folga, en",
+    "jm": false,
+    "v": "",
+    "d": "En porreta, al desnudo, o con poca ropa."
+  },
+  {
+    "w": "follet",
+    "jm": true,
+    "v": "",
+    "d": "Excremento especialmente humano, en forma de rosca."
+  },
+  {
+    "w": "frezada",
+    "jm": false,
+    "v": "",
+    "d": "Excremento de caballería."
+  },
+  {
+    "w": "frezadura",
+    "jm": false,
+    "v": "a",
+    "d": "Frezada, excremento de animal."
+  },
+  {
+    "w": "fruñirse",
+    "jm": true,
+    "v": "",
+    "d": "Fastidiarse."
+  },
+  {
+    "w": "fusca",
+    "jm": true,
+    "v": "",
+    "d": "Suciedad, barreduras."
+  },
+  {
+    "w": "gabán",
+    "jm": false,
+    "v": "",
+    "d": "Chambergo. Abrigo."
+  },
+  {
+    "w": "gabeta",
+    "jm": false,
+    "v": "",
+    "d": "Cajón pequeño de un armario."
+  },
+  {
+    "w": "gajo",
+    "jm": false,
+    "v": "",
+    "d": "Nudo de un pino. Porción de una naranja (gallo)."
+  },
+  {
+    "w": "galano",
+    "jm": true,
+    "v": "",
+    "d": "Color blanco y negro, aplicable a las capas de piel de los animales."
+  },
+  {
+    "w": "galbana",
+    "jm": true,
+    "v": "",
+    "d": "Pereza, dejadez provocada por el calor."
+  },
+  {
+    "w": "galisteo",
+    "jm": false,
+    "v": "",
+    "d": "Ir de g.: ir de juerga (probablemente los pastores trashumantes iban de juerga al pueblo de este nombre, en la provincia de Cáceres)."
+  },
+  {
+    "w": "gallarín",
+    "jm": true,
+    "v": "",
+    "d": "Animal con un solo testículo. Rincallo sería sin ninguno."
+  },
+  {
+    "w": "gallo",
+    "jm": true,
+    "v": "",
+    "d": "Gajo, porción de una naranja."
+  },
+  {
+    "w": "gambeto",
+    "jm": false,
+    "v": "",
+    "d": "Cierto tipo de abrigo."
+  },
+  {
+    "w": "gamella",
+    "jm": true,
+    "v": "",
+    "d": "Recipiente tallado en madera para preparar el picadillo, etc."
+  },
+  {
+    "w": "gamellón",
+    "jm": true,
+    "v": "",
+    "d": "Gamella donde comen los cerdos."
+  },
+  {
+    "w": "gamón",
+    "jm": true,
+    "v": "",
+    "d": "Planta empleada para dar de comer a los cerdos."
+  },
+  {
+    "w": "gamusino",
+    "jm": true,
+    "v": "",
+    "d": "Animal imaginario motivo de burla."
+  },
+  {
+    "w": "gañir",
+    "jm": false,
+    "v": "",
+    "d": "Gemir, quejarse con sonidos guturales."
+  },
+  {
+    "w": "gañote",
+    "jm": false,
+    "v": "",
+    "d": "Garganta."
+  },
+  {
+    "w": "gargajo",
+    "jm": true,
+    "v": "",
+    "d": "Esputo."
+  },
+  {
+    "w": "garganchón",
+    "jm": true,
+    "v": "",
+    "d": "Tráquea de los animales."
+  },
+  {
+    "w": "garguero",
+    "jm": false,
+    "v": "",
+    "d": "Garganta."
+  },
+  {
+    "w": "garigol",
+    "jm": true,
+    "v": "",
+    "d": "Caseta en lugar prominente para vigilancia o detección."
+  },
+  {
+    "w": "garranchazo",
+    "jm": true,
+    "v": "",
+    "d": "Desgarrón de la piel o la carne, producido con un objeto puntiagudo."
+  },
+  {
+    "w": "gorrillo",
+    "jm": true,
+    "v": "",
+    "d": "Guijarro grande. Morrillo."
+  },
+  {
+    "w": "gorrincho",
+    "jm": true,
+    "v": "",
+    "d": "Fruto de sabor ácido."
+  },
+  {
+    "w": "gorrón",
+    "jm": true,
+    "v": "",
+    "d": "Gorrillo."
+  },
+  {
+    "w": "gorronazo",
+    "jm": true,
+    "v": "",
+    "d": "Golpe dado con un \"gorrón\". Pedrada."
+  },
+  {
+    "w": "guipar",
+    "jm": true,
+    "v": "",
+    "d": "Ver, adivinar la intención de alguien."
+  },
+  {
+    "w": "gurriato",
+    "jm": true,
+    "v": "",
+    "d": "Gorriato, cría de gorrión."
+  },
+  {
+    "w": "gurrifate",
+    "jm": true,
+    "v": "",
+    "d": "Garabato."
+  },
+  {
+    "w": "gusa, a",
+    "jm": false,
+    "v": "",
+    "d": "A sobaquillo, a husa."
+  },
+  {
+    "w": "gusapo",
+    "jm": true,
+    "v": "",
+    "d": "Gusano de la fruta."
+  },
+  {
+    "w": "gusarapo",
+    "jm": false,
+    "v": "",
+    "d": "Cualquier pequeño insecto con aspecto de gusano."
+  },
+  {
+    "w": "guta",
+    "jm": false,
+    "v": "",
+    "d": "Persona golosa o ávida."
+  },
+  {
+    "w": "halda",
+    "jm": false,
+    "v": "",
+    "d": "Falda. Regazo."
+  },
+  {
+    "w": "hayorno",
+    "jm": true,
+    "v": "",
+    "d": "Haya pequeña."
+  },
+  {
+    "w": "herbero",
+    "jm": true,
+    "v": "",
+    "d": "Esófago de los rumiantes."
+  },
+  {
+    "w": "hincarroma",
+    "jm": true,
+    "v": "",
+    "d": "Juego infantil. Palo afilado en un extremo, que se utiliza en el mismo."
+  },
+  {
+    "w": "hito",
+    "jm": true,
+    "v": "",
+    "d": "Dar en el hito: Dar en el clavo."
+  },
+  {
+    "w": "horca",
+    "jm": true,
+    "v": "",
+    "d": "Marca en las orejas del ganado."
+  },
+  {
+    "w": "horilla",
+    "jm": false,
+    "v": "",
+    "d": "Tiempo atmosférico, referido a un momento de tiempo corto o muy concreto."
+  },
+  {
+    "w": "horra",
+    "jm": false,
+    "v": "",
+    "d": "Hembra que pare, pero no cría."
+  },
+  {
+    "w": "husa",
+    "jm": false,
+    "v": "",
+    "d": "A h.: A sobaquillo, cierta forma de arrojar piedras u otros objetos."
+  },
+  {
+    "w": "ijada",
+    "jm": true,
+    "v": "",
+    "d": "Aguijada. Vara con pincho en la punta para aguijonear el ganado."
+  },
+  {
+    "w": "indino",
+    "jm": true,
+    "v": "",
+    "d": "Granuja. Persona torcida."
+  },
+  {
+    "w": "jándalo",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de la persona apuesta y con garbo."
+  },
+  {
+    "w": "jarca",
+    "jm": false,
+    "v": "",
+    "d": "Cuadrilla o grupo de gente."
+  },
+  {
+    "w": "jardo",
+    "jm": true,
+    "v": "",
+    "d": "Animal con la tripa blanca. Fig. denota lo insólito o enorme."
+  },
+  {
+    "w": "jarote",
+    "jm": false,
+    "v": "",
+    "d": "Cochino ibérico."
+  },
+  {
+    "w": "jarrear",
+    "jm": true,
+    "v": "",
+    "d": "Llover mucho."
+  },
+  {
+    "w": "jarrio",
+    "jm": false,
+    "v": "",
+    "d": "Trozo de rama de pino teosa."
+  },
+  {
+    "w": "jateado",
+    "jm": true,
+    "v": "",
+    "d": "Borracho."
+  },
+  {
+    "w": "jato",
+    "jm": true,
+    "v": "",
+    "d": "Chote grande."
+  },
+  {
+    "w": "jera",
+    "jm": true,
+    "v": "",
+    "d": "Lardina, estropicio, desaguisado."
+  },
+  {
+    "w": "jinchonar",
+    "jm": false,
+    "v": "",
+    "d": "Pinchar con la aguijada o, por extensión, con cualquier objeto punzante."
+  },
+  {
+    "w": "jupa",
+    "jm": false,
+    "v": "",
+    "d": "Tupa."
+  },
+  {
+    "w": "jurrasquear",
+    "jm": false,
+    "v": "",
+    "d": "Rascar ligeramente, roer, arañar someramente."
+  },
+  {
+    "w": "labijón",
+    "jm": true,
+    "v": "",
+    "d": "Brazada de heno."
+  },
+  {
+    "w": "lampazo",
+    "jm": true,
+    "v": "",
+    "d": "Planta de hojas muy anchas que se da de comer a los cerdos."
+  },
+  {
+    "w": "lardina",
+    "jm": true,
+    "v": "",
+    "d": "Jera, estropicio."
+  },
+  {
+    "w": "lechigada",
+    "jm": false,
+    "v": "s",
+    "d": "Camada, conjunto de crías habidas en un parto que maman juntas."
+  },
+  {
+    "w": "lerdo",
+    "jm": true,
+    "v": "",
+    "d": "Torpe."
+  },
+  {
+    "w": "lere",
+    "jm": true,
+    "v": "",
+    "d": "Ingenuo, poco-vale."
+  },
+  {
+    "w": "leto",
+    "jm": false,
+    "v": "s",
+    "d": "Inmóvil e inconsciente, como muerto. Se dice de una campana cuando gira a tanta velocidad que el badajo no golpea, y no suena."
+  },
+  {
+    "w": "loba",
+    "jm": true,
+    "v": "",
+    "d": "Agujetas."
+  },
+  {
+    "w": "lorza",
+    "jm": true,
+    "v": "",
+    "d": "Pliegue en la carne por obesidad."
+  },
+  {
+    "w": "macaco",
+    "jm": true,
+    "v": "",
+    "d": "Cordero pascual, entre lechal y cordero mayor. Fig. mozo viejo."
+  },
+  {
+    "w": "macana",
+    "jm": false,
+    "v": "",
+    "d": "Engaño, embuste."
+  },
+  {
+    "w": "machón",
+    "jm": false,
+    "v": "",
+    "d": "Medida para cubicar madera. En construcción, pieza de madera que se coloca sobre las vigas y debajo de la tabla."
+  },
+  {
+    "w": "machorra",
+    "jm": false,
+    "v": "",
+    "d": "Hembra que no pare."
+  },
+  {
+    "w": "machuco",
+    "jm": true,
+    "v": "",
+    "d": "Tarugo para picar leña."
+  },
+  {
+    "w": "machuno",
+    "jm": false,
+    "v": "",
+    "d": "Terco, empecinado."
+  },
+  {
+    "w": "maganto",
+    "jm": false,
+    "v": "",
+    "d": "Flojo, desganado."
+  },
+  {
+    "w": "magañiza",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de algo confuso o engorroso o abigarrado."
+  },
+  {
+    "w": "magarza",
+    "jm": true,
+    "v": "",
+    "d": "Mala hierba."
+  },
+  {
+    "w": "maila",
+    "jm": true,
+    "v": "",
+    "d": "Manzana silvestre muy ácida."
+  },
+  {
+    "w": "malato",
+    "jm": true,
+    "v": "",
+    "d": "De mal aspecto. Enfermizo."
+  },
+  {
+    "w": "mancorvar",
+    "jm": false,
+    "v": "",
+    "d": "\"Manear\" a las ovejas o carneros para que no se alejen demasiado atando entre sí por las corvas las extremidades posteriores."
+  },
+  {
+    "w": "manea",
+    "jm": true,
+    "v": "",
+    "d": "Cuerda o cadena con que se atan las patas delanteras de las caballerías, para impedir que se alejen demasiado cuando se dejan pastando."
+  },
+  {
+    "w": "marmellas",
+    "jm": true,
+    "v": "",
+    "d": "Protuberancias pilosas, barbas, que tienen las cabras bajo la quijada."
+  },
+  {
+    "w": "marmullar",
+    "jm": false,
+    "v": "",
+    "d": "Murmurar."
+  },
+  {
+    "w": "marrar",
+    "jm": false,
+    "v": "",
+    "d": "Errar el tiro. Equivocarse. Ir a parar a, tener paradero."
+  },
+  {
+    "w": "masiega",
+    "jm": true,
+    "v": "",
+    "d": "Cierto tipo de hierba que crece en los humedales."
+  },
+  {
+    "w": "matraca",
+    "jm": false,
+    "v": "",
+    "d": "Bulla, ruido molesto."
+  },
+  {
+    "w": "matute, de",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de las acciones subrepticias, especialmente si son ilegales (por ejemplo cortar madera del bosque sin autorización)."
+  },
+  {
+    "w": "mayar",
+    "jm": false,
+    "v": "",
+    "d": "Maullar el gato."
+  },
+  {
+    "w": "mena",
+    "jm": true,
+    "v": "",
+    "d": "Marca en las orejas de los animales."
+  },
+  {
+    "w": "metete",
+    "jm": true,
+    "v": "",
+    "d": "Entrometido."
+  },
+  {
+    "w": "mícula",
+    "jm": true,
+    "v": "",
+    "d": "Níscalo."
+  },
+  {
+    "w": "milusendra",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de la persona melindrosa."
+  },
+  {
+    "w": "minchar",
+    "jm": false,
+    "v": "",
+    "d": "Comer, tragar con avidez, devorar."
+  },
+  {
+    "w": "mocanca",
+    "jm": false,
+    "v": "",
+    "d": "Mucosidad sólida que queda adherida a la nariz."
+  },
+  {
+    "w": "mochar",
+    "jm": true,
+    "v": "",
+    "d": "Cornear un carnero u otros animales, especialmente los de cuernos romos."
+  },
+  {
+    "w": "modorro",
+    "jm": false,
+    "v": "",
+    "d": "Torpe, somnoliento // Se dice de la oveja con cierta enfermedad que le hace perder el equilibrio."
+  },
+  {
+    "w": "mogate, a medio",
+    "jm": false,
+    "v": "",
+    "d": "A medio mogate: A medio gas, sin despeinarse. Se dice de algo que se hace sin necesidad de esforzarse."
+  },
+  {
+    "w": "mohino",
+    "jm": false,
+    "v": "",
+    "d": "Adjetivo que se aplica a los animales con el morro negro. Triste, disgustado."
+  },
+  {
+    "w": "moquero",
+    "jm": true,
+    "v": "",
+    "d": "Pañuelo para los mocos."
+  },
+  {
+    "w": "moquila",
+    "jm": false,
+    "v": "",
+    "d": "Destilación nasal muy líquida, propia del catarro."
+  },
+  {
+    "w": "moreno",
+    "jm": false,
+    "v": "",
+    "d": "Polvo que se empleaba para curar las heridas de las ovejas al esquilarlas."
+  },
+  {
+    "w": "morillo",
+    "jm": false,
+    "v": "",
+    "d": "Caballete de hierro para sujetar el leño en la lumbre."
+  },
+  {
+    "w": "morueco",
+    "jm": false,
+    "v": "s",
+    "d": "Carnero semental."
+  },
+  {
+    "w": "morullo",
+    "jm": false,
+    "v": "",
+    "d": "Revoltijo apretado y redondo de cosas más o menos informes."
+  },
+  {
+    "w": "mosguero",
+    "jm": false,
+    "v": "",
+    "d": "Lleno de mocos, de gusanos."
+  },
+  {
+    "w": "mosquiento",
+    "jm": true,
+    "v": "",
+    "d": "Animal muy atacado por los insectos. Fig. persona nerviosa, con tics."
+  },
+  {
+    "w": "mostagán",
+    "jm": false,
+    "v": "",
+    "d": "Zamostas, socarrón, pasota."
+  },
+  {
+    "w": "mu",
+    "jm": false,
+    "v": "",
+    "d": "\"Al mu\" o \"al mus\": forma de llevar a alguien sentado sobre los hombros de uno, con una pierna colgando a cada lado de la cabeza y por delante."
+  },
+  {
+    "w": "muesca",
+    "jm": true,
+    "v": "",
+    "d": "Marca en las orejas del ganado."
+  },
+  {
+    "w": "murrio",
+    "jm": true,
+    "v": "",
+    "d": "Mustio, lacio."
+  },
+  {
+    "w": "murueco",
+    "jm": false,
+    "v": "s",
+    "d": "Morueco."
+  },
+  {
+    "w": "musgaño",
+    "jm": true,
+    "v": "",
+    "d": "Araña muy común de patas muy largas."
+  },
+  {
+    "w": "najada",
+    "jm": false,
+    "v": "",
+    "d": "Tajada delgada de carne que se cuelga a secar."
+  },
+  {
+    "w": "naveta",
+    "jm": false,
+    "v": "",
+    "d": "Gaveta."
+  },
+  {
+    "w": "ninflas",
+    "jm": false,
+    "v": "",
+    "d": "Orificios nasales en el ganado vacuno. Se agarraba por las ninflas a la res para inmóvilizarla."
+  },
+  {
+    "w": "nisia",
+    "jm": true,
+    "v": "",
+    "d": "Despectivamente, mujer dejada."
+  },
+  {
+    "w": "ñuñazo",
+    "jm": true,
+    "v": "",
+    "d": "Golpe dado en la cabeza, empujándola contra algo."
+  },
+  {
+    "w": "olisma",
+    "jm": false,
+    "v": "",
+    "d": "Mal olor, miasma."
+  },
+  {
+    "w": "oria!",
+    "jm": true,
+    "v": "",
+    "d": "Interjección de sorpresa o asombro."
+  },
+  {
+    "w": "ospe!",
+    "jm": false,
+    "v": "",
+    "d": "Interjección para ahuyentar a los animales domésticos."
+  },
+  {
+    "w": "ove",
+    "jm": true,
+    "v": "",
+    "d": "Hayuco, fruto comestible del haya."
+  },
+  {
+    "w": "pajarilla",
+    "jm": true,
+    "v": "",
+    "d": "Páncreas de los animales."
+  },
+  {
+    "w": "palancana",
+    "jm": true,
+    "v": "",
+    "d": "Palangana, jofaina."
+  },
+  {
+    "w": "paletón",
+    "jm": true,
+    "v": "",
+    "d": "Badila, paleta doméstica con que se recogen las ascuas para el brasero y también la fusca."
+  },
+  {
+    "w": "palihuero",
+    "jm": false,
+    "v": "",
+    "d": "Palo delgado, seco, hueco, que vale poco."
+  },
+  {
+    "w": "pamplina",
+    "jm": false,
+    "v": "",
+    "d": "Mala hierba. En plural, mimos."
+  },
+  {
+    "w": "parafustán",
+    "jm": false,
+    "v": "",
+    "d": "Pasmarote, destartalado."
+  },
+  {
+    "w": "parias",
+    "jm": true,
+    "v": "",
+    "d": "Placenta."
+  },
+  {
+    "w": "parpajina",
+    "jm": true,
+    "v": "",
+    "d": "Nieve a medio derretir, aguanieve en el suelo."
+  },
+  {
+    "w": "parva",
+    "jm": true,
+    "v": "",
+    "d": "Mies extendida para trillar."
+  },
+  {
+    "w": "paular",
+    "jm": false,
+    "v": "",
+    "d": "Terreno pantanoso."
+  },
+  {
+    "w": "paulazo",
+    "jm": false,
+    "v": "",
+    "d": "Paular."
+  },
+  {
+    "w": "payo",
+    "jm": true,
+    "v": "",
+    "d": "Desván. Doblado."
+  },
+  {
+    "w": "peales",
+    "jm": false,
+    "v": "",
+    "d": "Medias sin pie, sujetas con una cuerda."
+  },
+  {
+    "w": "pedugo",
+    "jm": false,
+    "v": "",
+    "d": "Calcetín corto y grueso de lana, que usaban los pastores."
+  },
+  {
+    "w": "pecu",
+    "jm": true,
+    "v": "",
+    "d": "Cuclillo."
+  },
+  {
+    "w": "pelafustán",
+    "jm": false,
+    "v": "",
+    "d": "Hombre de poca entidad, pelaires."
+  },
+  {
+    "w": "pelaires",
+    "jm": false,
+    "v": "",
+    "d": "Aguanero, poco-vale."
+  },
+  {
+    "w": "pelazas",
+    "jm": false,
+    "v": "",
+    "d": "Soga o rienda con que se sujetaban las caballerías en la trilla."
+  },
+  {
+    "w": "pelechar",
+    "jm": false,
+    "v": "",
+    "d": "Echar pelo nuevo."
+  },
+  {
+    "w": "pelengurrián",
+    "jm": true,
+    "v": "",
+    "d": "Hombre bajito, de poca valía."
+  },
+  {
+    "w": "penca",
+    "jm": true,
+    "v": "",
+    "d": "Astrágalo, taba. En plural, juego en que se emplea dicho hueso."
+  },
+  {
+    "w": "penzoña",
+    "jm": true,
+    "v": "",
+    "d": "Sapo."
+  },
+  {
+    "w": "percudido",
+    "jm": true,
+    "v": "",
+    "d": "Ajado, estropeado."
+  },
+  {
+    "w": "perillán",
+    "jm": false,
+    "v": "",
+    "d": "Pícaro, pillo."
+  },
+  {
+    "w": "pernetas, en",
+    "jm": false,
+    "v": "",
+    "d": "En pernetas: con las piernas desvestidas."
+  },
+  {
+    "w": "perrenque",
+    "jm": false,
+    "v": "",
+    "d": "Rabieta, berrinche."
+  },
+  {
+    "w": "pescuño",
+    "jm": true,
+    "v": "",
+    "d": "En el arado, cuña que sujeta la reja con la camba."
+  },
+  {
+    "w": "pielgo",
+    "jm": true,
+    "v": "",
+    "d": "Teta caída, fláccida. Pellejo."
+  },
+  {
+    "w": "pildorera",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de la mujer revoltosa o entrometida."
+  },
+  {
+    "w": "pingamel",
+    "jm": true,
+    "v": "",
+    "d": "Colgajo. Cairel que cuelga de algunos lienzos."
+  },
+  {
+    "w": "pingar",
+    "jm": false,
+    "v": "",
+    "d": "Inclinar un objeto que estaba derecho // Colgar o pender una cosa, suspendida en el aire // Pingar las botas: fallecer."
+  },
+  {
+    "w": "pingo",
+    "jm": true,
+    "v": "",
+    "d": "Juerguista, ligero de cascos."
+  },
+  {
+    "w": "pin-plan",
+    "jm": false,
+    "v": "",
+    "d": "Interjección para denotar una acción repetida (dale que te pego) equivalente a \"civilicera\"."
+  },
+  {
+    "w": "pinto",
+    "jm": true,
+    "v": "",
+    "d": "Porción muy pequeña de una cosa o comida."
+  },
+  {
+    "w": "pi-pi",
+    "jm": true,
+    "v": "",
+    "d": "Repetido, voz para llamar a los pollitos."
+  },
+  {
+    "w": "piquera",
+    "jm": true,
+    "v": "",
+    "d": "Brecha en la cabeza."
+  },
+  {
+    "w": "pispajo",
+    "jm": true,
+    "v": "",
+    "d": "Trapo sin valor, andrajo."
+  },
+  {
+    "w": "pispoleta",
+    "jm": true,
+    "v": "",
+    "d": "Pizpireta, presumida. Con ardileza."
+  },
+  {
+    "w": "pi-ta",
+    "jm": true,
+    "v": "",
+    "d": "Repetido, voz para llamar a las gallinas. También, ¡pi-ra!"
+  },
+  {
+    "w": "pomo",
+    "jm": false,
+    "v": "s",
+    "d": "Pequeño vaso de vidrio que se usa para beber licores (hoy, \"chupitos\")."
+  },
+  {
+    "w": "porpotear",
+    "jm": false,
+    "v": "",
+    "d": "Balbucir, hablar entre dientes, refunfuñar."
+  },
+  {
+    "w": "porrete, en",
+    "jm": true,
+    "v": "",
+    "d": "En porretas, desnudo."
+  },
+  {
+    "w": "posío",
+    "jm": true,
+    "v": "",
+    "d": "Baldío, que no está sembrado."
+  },
+  {
+    "w": "primala",
+    "jm": true,
+    "v": "",
+    "d": "Oveja de tres años."
+  },
+  {
+    "w": "puche",
+    "jm": false,
+    "v": "",
+    "d": "Porción pequeña de algo."
+  },
+  {
+    "w": "pudial",
+    "jm": false,
+    "v": "n",
+    "d": "Cosa o persona inútil."
+  },
+  {
+    "w": "pujo",
+    "jm": false,
+    "v": "",
+    "d": "Aflicción, enfado."
+  },
+  {
+    "w": "puncetas",
+    "jm": true,
+    "v": "",
+    "d": "Puntas de los pies. Ir de puncetas, ir de puntillas."
+  },
+  {
+    "w": "puntido",
+    "jm": false,
+    "v": "",
+    "d": "Drenaje a base de agujeros o pequeños pozos al lado de un muro."
+  },
+  {
+    "w": "purrela",
+    "jm": false,
+    "v": "s",
+    "d": "Conjunto y mezcla de lo peor, la hez, la morralla."
+  },
+  {
+    "w": "randrajo",
+    "jm": true,
+    "v": "",
+    "d": "Niño flacucho y pequeñín. Pájaro."
+  },
+  {
+    "w": "raña",
+    "jm": false,
+    "v": "",
+    "d": "Terreno de monte bajo. \"La rañita\"."
+  },
+  {
+    "w": "ratina",
+    "jm": true,
+    "v": "",
+    "d": "Oveja pequeña y gorda. Res no negra."
+  },
+  {
+    "w": "reajo",
+    "jm": true,
+    "v": "",
+    "d": "Prado pequeño."
+  },
+  {
+    "w": "recataplado",
+    "jm": false,
+    "v": "",
+    "d": "Hacer el r.: Adular, alabar."
+  },
+  {
+    "w": "recaya",
+    "jm": true,
+    "v": "",
+    "d": "Curva que hace el camino para salvar una pendiente."
+  },
+  {
+    "w": "recela",
+    "jm": false,
+    "v": "",
+    "d": "En ganadería, macho que se utiliza para reconocer el celo en las hembras."
+  },
+  {
+    "w": "recenario",
+    "jm": false,
+    "v": "",
+    "d": "Retahíla, sucesión rutinaria."
+  },
+  {
+    "w": "recental",
+    "jm": false,
+    "v": "",
+    "d": "Cordero recién nacido."
+  },
+  {
+    "w": "recocleo",
+    "jm": false,
+    "v": "",
+    "d": "Ruido que hacen las gallinas."
+  },
+  {
+    "w": "recua",
+    "jm": false,
+    "v": "",
+    "d": "Retahíla."
+  },
+  {
+    "w": "recucho",
+    "jm": true,
+    "v": "",
+    "d": "Lugar para esconderse o acurrucarse."
+  },
+  {
+    "w": "redrollo",
+    "jm": true,
+    "v": "",
+    "d": "Soporte para poner ollas al fuego."
+  },
+  {
+    "w": "refitolero",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de la persona entrometida. También, \"cazuelero\"."
+  },
+  {
+    "w": "regalgar",
+    "jm": false,
+    "v": "",
+    "d": "Repetición imprecisa y en voz baja de algo que quedó pendiente. Ansiedad por ello."
+  },
+  {
+    "w": "regato",
+    "jm": true,
+    "v": "",
+    "d": "Arroyo pequeño."
+  },
+  {
+    "w": "reguilitera",
+    "jm": false,
+    "v": "",
+    "d": "Reguero, sucesión, fila."
+  },
+  {
+    "w": "relindar",
+    "jm": false,
+    "v": "",
+    "d": "Sonar el cuchillo u otro objeto de metal al ser golpeado, como síntoma de buen temple."
+  },
+  {
+    "w": "relocho",
+    "jm": false,
+    "v": "",
+    "d": "Dormido, sin sentido, leto. Aturdido."
+  },
+  {
+    "w": "remisaca",
+    "jm": true,
+    "v": "",
+    "d": "Marca en las orejas del ganado."
+  },
+  {
+    "w": "remojón",
+    "jm": true,
+    "v": "",
+    "d": "Conjunto de operaciones que comprende la matanza del cerdo."
+  },
+  {
+    "w": "remoste, remostar",
+    "jm": false,
+    "v": "",
+    "d": "Mancha o residuo que queda por falta de cuidado, por ejemplo al pintar."
+  },
+  {
+    "w": "remostricón, a",
+    "jm": false,
+    "v": "",
+    "d": "Forma de partir con la mano, por ejemplo el pan, desgarrándolo sin cortarlo."
+  },
+  {
+    "w": "remusgo",
+    "jm": false,
+    "v": "",
+    "d": "Náusea, aguadijas."
+  },
+  {
+    "w": "reola",
+    "jm": false,
+    "v": "",
+    "d": "Turno, tanda."
+  },
+  {
+    "w": "repulgar",
+    "jm": false,
+    "v": "",
+    "d": "Remeter los hilos del dobladillo."
+  },
+  {
+    "w": "ricas",
+    "jm": true,
+    "v": "",
+    "d": "Frutos de cierta planta leguminosa."
+  },
+  {
+    "w": "rimadero",
+    "jm": true,
+    "v": "",
+    "d": "Arrimadero. Machuco. Leño grueso donde se apoya la leña para rajarla o partirla con el hacha."
+  },
+  {
+    "w": "rojo",
+    "jm": false,
+    "v": "",
+    "d": "Marrón (para rojo, se usa \"colorado\")."
+  },
+  {
+    "w": "rolla",
+    "jm": true,
+    "v": "",
+    "d": "Cuidadora de niños."
+  },
+  {
+    "w": "roncho",
+    "jm": true,
+    "v": "",
+    "d": "Deseo, ganas, apetito o envidia de una cosa. Hambre."
+  },
+  {
+    "w": "roña",
+    "jm": false,
+    "v": "s",
+    "d": "Suciedad adherida a la piel."
+  },
+  {
+    "w": "rosiente",
+    "jm": false,
+    "v": "",
+    "d": "Candente, al rojo vivo."
+  },
+  {
+    "w": "rostrizo",
+    "jm": true,
+    "v": "",
+    "d": "Lechón, cría del cerdo, especialmente ya cocinado."
+  },
+  {
+    "w": "salegar",
+    "jm": true,
+    "v": "",
+    "d": "Lugar donde se da sal al ganado. Fig. Lugar donde se reúne mucha gente."
+  },
+  {
+    "w": "salma",
+    "jm": false,
+    "v": "",
+    "d": "Aparejo de madera para llevar ciertas cargas en las caballerías. Jalma."
+  },
+  {
+    "w": "sarde",
+    "jm": true,
+    "v": "",
+    "d": "Horca metálica de cuatro pinchos."
+  },
+  {
+    "w": "sarracina",
+    "jm": false,
+    "v": "",
+    "d": "Destrozo, estropicio, por ejemplo el causado por una zorra en un gallinero."
+  },
+  {
+    "w": "sestil",
+    "jm": true,
+    "v": "",
+    "d": "Lugar donde sestea el ganado."
+  },
+  {
+    "w": "sielso",
+    "jm": false,
+    "v": "",
+    "d": "Véase \"sieso\"."
+  },
+  {
+    "w": "sieso",
+    "jm": false,
+    "v": "",
+    "d": "Conjunto que forma el ano con la última porción del recto."
+  },
+  {
+    "w": "sietecolores",
+    "jm": false,
+    "v": "",
+    "d": "Jilguero."
+  },
+  {
+    "w": "sinar",
+    "jm": true,
+    "v": "",
+    "d": "Sonarse los mocos."
+  },
+  {
+    "w": "sirapismo",
+    "jm": true,
+    "v": "",
+    "d": "Sinapismo. \"Como un s.\", muy frío."
+  },
+  {
+    "w": "soba",
+    "jm": false,
+    "v": "",
+    "d": "Somanta, esfuerzo o trabajo excesivo."
+  },
+  {
+    "w": "sobeo",
+    "jm": true,
+    "v": "",
+    "d": "Correa para atar el ubio."
+  },
+  {
+    "w": "socarrena",
+    "jm": true,
+    "v": "",
+    "d": "Hueco que forman dos machones contiguos, el techo o techumbre, y la pared."
+  },
+  {
+    "w": "socochar",
+    "jm": true,
+    "v": "",
+    "d": "Arrugar, especialmente la piel, en prolongado contacto con agua."
+  },
+  {
+    "w": "sogato",
+    "jm": false,
+    "v": "",
+    "d": "Lugar junto al fuego."
+  },
+  {
+    "w": "somandrija",
+    "jm": true,
+    "v": "",
+    "d": "Sabandija, lagartija."
+  },
+  {
+    "w": "somanta",
+    "jm": true,
+    "v": "",
+    "d": "Paliza, tunda."
+  },
+  {
+    "w": "sopanvino",
+    "jm": false,
+    "v": "",
+    "d": "Pan mojado en vino."
+  },
+  {
+    "w": "sopazas",
+    "jm": true,
+    "v": "",
+    "d": "Poco despabilado, apagado."
+  },
+  {
+    "w": "soplamocos",
+    "jm": true,
+    "v": "",
+    "d": "Golpe que se da en la cara, tocando las narices."
+  },
+  {
+    "w": "soponcio",
+    "jm": true,
+    "v": "",
+    "d": "Desmayo."
+  },
+  {
+    "w": "suco",
+    "jm": false,
+    "v": "",
+    "d": "Caramelo."
+  },
+  {
+    "w": "sumidero",
+    "jm": true,
+    "v": "",
+    "d": "Alcantarilla. Lugar por donde se cuela el agua."
+  },
+  {
+    "w": "tabarra",
+    "jm": false,
+    "v": "",
+    "d": "Murga, lata, fastidio o aburrimiento que produce una persona contumaz."
+  },
+  {
+    "w": "tacho",
+    "jm": true,
+    "v": "",
+    "d": "Recipiente metálico de zinc, ancho y bajo, y con dos asas."
+  },
+  {
+    "w": "talabarte",
+    "jm": true,
+    "v": "",
+    "d": "Persona desgarbada // Objeto aparatoso, conjunto de aparejos."
+  },
+  {
+    "w": "talanguera",
+    "jm": false,
+    "v": "",
+    "d": "Conjunto de palos que sirve de cierre a una portillera."
+  },
+  {
+    "w": "tamo",
+    "jm": false,
+    "v": "",
+    "d": "Polvo que resulta de trillar la mies."
+  },
+  {
+    "w": "tángalo",
+    "jm": false,
+    "v": "",
+    "d": "Jarrio. Rama seca de pino. Tángano."
+  },
+  {
+    "w": "tarambana",
+    "jm": true,
+    "v": "",
+    "d": "Persona alocada."
+  },
+  {
+    "w": "tártago",
+    "jm": true,
+    "v": "",
+    "d": "Paliza, cansancio de andar."
+  },
+  {
+    "w": "tarumba",
+    "jm": true,
+    "v": "",
+    "d": "Atolondrado, obnubilado."
+  },
+  {
+    "w": "tasugo",
+    "jm": true,
+    "v": "",
+    "d": "Tejón. Persona muy gorda."
+  },
+  {
+    "w": "testero",
+    "jm": false,
+    "v": "",
+    "d": "Cima. Lugar muy soleado."
+  },
+  {
+    "w": "tete",
+    "jm": false,
+    "v": "",
+    "d": "Ombligo."
+  },
+  {
+    "w": "tibilorio",
+    "jm": false,
+    "v": "",
+    "d": "Follón, caos, algarabía."
+  },
+  {
+    "w": "tiez",
+    "jm": false,
+    "v": "",
+    "d": "Borde interior rancio del jamón o del tocino."
+  },
+  {
+    "w": "tifo",
+    "jm": true,
+    "v": "",
+    "d": "Muerto."
+  },
+  {
+    "w": "tinado",
+    "jm": true,
+    "v": "",
+    "d": "Tenada."
+  },
+  {
+    "w": "tirabaque",
+    "jm": true,
+    "v": "",
+    "d": "Arma de mango ahorquillado y con gomas, para tirar guijarros."
+  },
+  {
+    "w": "tito",
+    "jm": true,
+    "v": "",
+    "d": "En el juego de pelota a mano, tiro al ángulo de la pared con el suelo, de forma que no bota. Fruto leguminoso, guisante."
+  },
+  {
+    "w": "tiznar",
+    "jm": true,
+    "v": "",
+    "d": "Pintar de negro con un tizón."
+  },
+  {
+    "w": "tiznote",
+    "jm": true,
+    "v": "",
+    "d": "Mancha negra de hollín."
+  },
+  {
+    "w": "tocinato",
+    "jm": true,
+    "v": "",
+    "d": "Babosa, limaco."
+  },
+  {
+    "w": "tocona",
+    "jm": true,
+    "v": "",
+    "d": "Tocón. Tronco de árbol cortado que queda unido a la raíz."
+  },
+  {
+    "w": "tomate",
+    "jm": true,
+    "v": "",
+    "d": "Roto en el calcetín o media."
+  },
+  {
+    "w": "tomatero",
+    "jm": true,
+    "v": "",
+    "d": "Pollo pequeño. Tipo de zapato."
+  },
+  {
+    "w": "torihonda",
+    "jm": true,
+    "v": "",
+    "d": "Vaca en celo."
+  },
+  {
+    "w": "tormo",
+    "jm": false,
+    "v": "",
+    "d": "Roca grande sobre el terreno."
+  },
+  {
+    "w": "torruca",
+    "jm": false,
+    "v": "",
+    "d": "Zona de terreno elevada, sin llegar a constituir colina u otero."
+  },
+  {
+    "w": "trabujarse",
+    "jm": true,
+    "v": "",
+    "d": "Entrabujarse. Tartamudear."
+  },
+  {
+    "w": "tracamundear",
+    "jm": false,
+    "v": "",
+    "d": "Trastocar, cambiar una cosa de su sitio adecuado."
+  },
+  {
+    "w": "transido",
+    "jm": false,
+    "v": "",
+    "d": "Traspasado, especialmente de dolor o angustia. Delgado."
+  },
+  {
+    "w": "trapajada",
+    "jm": true,
+    "v": "",
+    "d": "Golpe contra el suelo. Caída."
+  },
+  {
+    "w": "trasminado",
+    "jm": false,
+    "v": "n",
+    "d": "Se dice de la persona muy delgada. Transido, traspasado de tan flaco."
+  },
+  {
+    "w": "trébede",
+    "jm": false,
+    "v": "",
+    "d": "Utensilio para apoyar la sartén o la cazuela y arrimarla al fuego."
+  },
+  {
+    "w": "trebullón",
+    "jm": true,
+    "v": "",
+    "d": "Acometida desordenada de una multitud."
+  },
+  {
+    "w": "trojal",
+    "jm": true,
+    "v": "s",
+    "d": "Troje // Fig.: mujer gorda."
+  },
+  {
+    "w": "troje",
+    "jm": true,
+    "v": "a",
+    "d": "Arca para almacenar grano."
+  },
+  {
+    "w": "trojo",
+    "jm": true,
+    "v": "s",
+    "d": "Gordo."
+  },
+  {
+    "w": "trompicar",
+    "jm": false,
+    "v": "",
+    "d": "Tropezar."
+  },
+  {
+    "w": "tronera",
+    "jm": false,
+    "v": "",
+    "d": "Claraboya."
+  },
+  {
+    "w": "tronzar",
+    "jm": false,
+    "v": "",
+    "d": "Partir, dividir en dos partes un objeto."
+  },
+  {
+    "w": "truscar",
+    "jm": false,
+    "v": "",
+    "d": "Pegar, golpear."
+  },
+  {
+    "w": "tuero",
+    "jm": false,
+    "v": "s",
+    "d": "Madero o tronco grueso, en especial el que se pone al fondo de la lumbre para conservarla."
+  },
+  {
+    "w": "tumbilla",
+    "jm": true,
+    "v": "",
+    "d": "Estructura de madera que permite llevar un brasero a la cama, para calentarla."
+  },
+  {
+    "w": "tunda",
+    "jm": false,
+    "v": "",
+    "d": "Paliza."
+  },
+  {
+    "w": "tupa",
+    "jm": true,
+    "v": "s",
+    "d": "Hartazgo o exceso de algo."
+  },
+  {
+    "w": "tupir",
+    "jm": false,
+    "v": "s",
+    "d": "Hartar o llenar de algo. Saturar."
+  },
+  {
+    "w": "turma",
+    "jm": false,
+    "v": "",
+    "d": "Testículo de animal."
+  },
+  {
+    "w": "turrumbero",
+    "jm": true,
+    "v": "",
+    "d": "Despeñadero, terreno pendiente."
+  },
+  {
+    "w": "tuso",
+    "jm": true,
+    "v": "",
+    "d": "Voz para ahuyentar al perro."
+  },
+  {
+    "w": "ubio",
+    "jm": true,
+    "v": "",
+    "d": "Yugo."
+  },
+  {
+    "w": "urción",
+    "jm": true,
+    "v": "",
+    "d": "Culebra de campo."
+  },
+  {
+    "w": "úrsula",
+    "jm": true,
+    "v": "",
+    "d": "Personaje ficticio equivalente al sacamantecas o al coco, que habitaba en los ríos."
+  },
+  {
+    "w": "usagre",
+    "jm": false,
+    "v": "",
+    "d": "Arestín."
+  },
+  {
+    "w": "uta",
+    "jm": true,
+    "v": "",
+    "d": "Juego de puntería en el tiro con piedras o tejos."
+  },
+  {
+    "w": "varciar",
+    "jm": true,
+    "v": "",
+    "d": "Derramar. Vaciar."
+  },
+  {
+    "w": "vareto",
+    "jm": false,
+    "v": "s",
+    "d": "Delgado o flaco, pero no en exceso."
+  },
+  {
+    "w": "varraco",
+    "jm": true,
+    "v": "",
+    "d": "Verraco."
+  },
+  {
+    "w": "vasar",
+    "jm": true,
+    "v": "",
+    "d": "Repisa para colocar los útiles de la cocina."
+  },
+  {
+    "w": "velay!",
+    "jm": false,
+    "v": "",
+    "d": "¡Vela ahí! ¡Ahí está! ¡Mírala! Expresión al aparecer o reconocer algo de lo que se venía hablando."
+  },
+  {
+    "w": "ventano",
+    "jm": true,
+    "v": "",
+    "d": "Cucaño."
+  },
+  {
+    "w": "ventisquero",
+    "jm": true,
+    "v": "",
+    "d": "Montón de nieve que hace el viento."
+  },
+  {
+    "w": "veredero",
+    "jm": true,
+    "v": "",
+    "d": "Vagabundo."
+  },
+  {
+    "w": "verriondo",
+    "jm": false,
+    "v": "",
+    "d": "Animal en celo. // Dícese del tocino y de otros alimentos cuando están calientes y pringosos."
+  },
+  {
+    "w": "vestruga",
+    "jm": true,
+    "v": "",
+    "d": "Vara delgada y flexible."
+  },
+  {
+    "w": "viático",
+    "jm": true,
+    "v": "",
+    "d": "Avío. Comida para un viaje."
+  },
+  {
+    "w": "virulero",
+    "jm": false,
+    "v": "",
+    "d": "Cínife."
+  },
+  {
+    "w": "yenda",
+    "jm": true,
+    "v": "",
+    "d": "Cierta marca en las orejas del ganado."
+  },
+  {
+    "w": "zalagarda",
+    "jm": false,
+    "v": "a",
+    "d": "Estropicio. Mala faena causada con astucia o malicia."
+  },
+  {
+    "w": "zamina",
+    "jm": true,
+    "v": "",
+    "d": "Somanta, paliza // Tupa de agua."
+  },
+  {
+    "w": "zamostas",
+    "jm": false,
+    "v": "",
+    "d": "Tozudo, con una terquedad silenciosa e ignorante."
+  },
+  {
+    "w": "zandaballo",
+    "jm": false,
+    "v": "",
+    "d": "Se dice de la persona voluble, sin sustancia, y dada al cotilleo."
+  },
+  {
+    "w": "zangarrón",
+    "jm": true,
+    "v": "",
+    "d": "Zancarrón, hueso de la pierna descarnado."
+  },
+  {
+    "w": "zangüengo",
+    "jm": false,
+    "v": "s",
+    "d": "Que se hace el enfermo para no trabajar."
+  },
+  {
+    "w": "zarcillo",
+    "jm": true,
+    "v": "",
+    "d": "Marca en las orejas del ganado."
+  },
+  {
+    "w": "zarramplín",
+    "jm": true,
+    "v": "",
+    "d": "Peón de albañil // Que hace de todo, al que se le manda cualquier recado."
+  },
+  {
+    "w": "zarrio",
+    "jm": true,
+    "v": "",
+    "d": "Basto. Dejado, descuidado. Se dice de algo usado e inservible, especialmente ropa."
+  },
+  {
+    "w": "zopenco",
+    "jm": false,
+    "v": "",
+    "d": "Bruto, tarugo."
+  },
+  {
+    "w": "zoqueta",
+    "jm": false,
+    "v": "s",
+    "d": "Cazoleta de madera que se usaba segando para proteger la mano que apuñaba la mies."
+  },
+  {
+    "w": "zugar",
+    "jm": false,
+    "v": "",
+    "d": "Chupar, especialmente los niños lactantes."
+  },
+  {
+    "w": "zumbo",
+    "jm": true,
+    "v": "",
+    "d": "Cencerro grande."
+  },
+  {
+    "w": "zuño",
+    "jm": true,
+    "v": "",
+    "d": "Se dice del día nublado, tristón."
+  },
+  {
+    "w": "zurrarse",
+    "jm": false,
+    "v": "",
+    "d": "Cagarse de miedo o susto."
+  },
+  {
+    "w": "zurriaga",
+    "jm": false,
+    "v": "",
+    "d": "Uno de los palos redondos usados para cargar madera, rodándola, en un carro // Látigo."
+  },
+  {
+    "w": "zurrucutero",
+    "jm": false,
+    "v": "",
+    "d": "Entrometido. Se dice especialmente del hombre que se entromete en la cocina."
+  }
+];
+
+const normalize = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+let state = {
+  query: "",
+  cat: "all",
+  letter: "ALL"
+};
+
+const alphabetEl = document.getElementById("alphabet");
+const letters = ["ALL", ..."ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("")];
+letters.forEach(l => {
+  const btn = document.createElement("button");
+  btn.className = "alpha-btn" + (l === "ALL" ? " active" : "");
+  btn.textContent = l === "ALL" ? "Todas" : l;
+  btn.dataset.letter = l;
+  btn.addEventListener("click", () => {
+    state.letter = l;
+    document.querySelectorAll(".alpha-btn").forEach(b => b.classList.toggle("active", b.dataset.letter === l));
+    render();
+  });
+  alphabetEl.appendChild(btn);
+});
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.cat = btn.dataset.cat;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+document.getElementById("search").addEventListener("input", (e) => {
+  state.query = e.target.value.trim();
+  render();
+});
+
+function getFirstLetter(word) {
+  const clean = word.replace(/^[¡¿"']+/, "").trim().toUpperCase();
+  if (clean.startsWith("Ñ")) return "Ñ";
+  return clean.normalize("NFD").replace(/[\u0300-\u036f]/g, "")[0] || "";
+}
+
+function render() {
+  const q = normalize(state.query);
+  const filtered = DICCIONARIO.filter(item => {
+    if (state.cat === "a" && item.v !== "a") return false;
+    if (state.cat === "s" && item.v !== "s") return false;
+    if (state.cat === "local" && item.v !== "") return false;
+    if (state.cat === "jm" && !item.jm) return false;
+    if (state.letter !== "ALL" && getFirstLetter(item.w) !== state.letter) return false;
+    if (q) {
+      const inWord = normalize(item.w).includes(q);
+      const inDef = normalize(item.d).includes(q);
+      if (!inWord && !inDef) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("count").textContent = `Mostrando ${filtered.length} de ${DICCIONARIO.length} voces`;
+  const listEl = document.getElementById("list");
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty">No se han encontrado entradas que coincidan con tu búsqueda.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(item => {
+    let badges = "";
+    if (item.v === "a") badges += `<span class="badge badge-rae">RAE</span>`;
+    else if (item.v === "s") badges += `<span class="badge badge-deriv">Deriv. / aprox.</span>`;
+    else badges += `<span class="badge badge-local">Voz local</span>`;
+    if (item.jm) badges += `<span class="badge badge-jm">J. M.ª</span>`;
+
+    return `
+      <article class="entry">
+        <div class="entry-header">
+          <span class="word">${item.w}</span>
+          <div class="badges">${badges}</div>
+        </div>
+        <p class="def">${item.d}</p>
+      </article>
+    `;
+  }).join("");
+}
+
+render();
+</script>
+</body>
+</html>
